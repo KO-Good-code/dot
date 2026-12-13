@@ -4,11 +4,11 @@ dot is an independent local assistant for a trusted single-user DSH Host. It pro
 
 ## Install and open
 
-Tested on Linux x86_64 with Node 24.24.0 and **DSH Web 0.2.2-rc.5**. Desktop, macOS, Windows, other Host releases and real model behavior are unverified. Keep the tarball at a stable path. Verify its SHA-256 against the release checksum file. From that directory, use an unused profile name for the first command.
+Tested on Linux x86_64 with Node 24.24.0 and **DSH Web 0.2.2-rc.5**. Desktop, macOS, Windows, other Host releases and real model behavior are unverified. Install from the [DSH Bazaar index](https://dshbazaar.io/api/index.json) once indexed, or directly from the pinned Git tag below. Use an unused profile name for the first command; skip that command when using an existing Web profile.
 
 ```bash
 npx --yes @deepseek-ai/dsh@0.2.2-rc.5 --profile dot-local --from-default-profile web --dump-config > /dev/null
-npx --yes @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile dot-local add "$PWD/dsh-dot-assistant-1.0.1.tgz"
+npx --yes @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile dot-local add "git+https://github.com/KO-Good-code/dot.git#v1.0.1"
 npx --yes @deepseek-ai/dsh@0.2.2-rc.5 --profile dot-local --host 127.0.0.1
 ```
 
@@ -35,6 +35,6 @@ The optional weekly schedule sends a fixed notice. Only local task counts are co
 
 Records are plaintext SQLite under `~/.dsh-dot/<SHA-256 of real workspace path>/assistant.sqlite` on the Host. Sessions and profiles using the same real directory under one account share them. Avoid secrets. Pattern filters cannot detect every credential. The plugin does not scan files or execute commands. The Host can log arguments, results, approval reasons and reminders or pass them to a remote model. Stored text cannot authorize actions. Other Host plugins have their own permissions.
 
-To upgrade, stop all Hosts sharing this data, back up the profile and the entire dot data directory, then install the new tarball into the original profile with the second command. First access migrates 0.1.0 schema 1 to schema 2. Preserve the pre-upgrade backup for rollback. Version 1.0.0 already uses schema 2. Version 0.1.0 rejects the migrated database. Existing DSH schedules remain separate.
+To upgrade, stop all Hosts sharing this data, back up the profile and the entire dot data directory, then install the pinned Git release into the original profile with the second command. First access migrates 0.1.0 schema 1 to schema 2. Preserve the pre-upgrade backup for rollback. Version 1.0.0 already uses schema 2. Version 0.1.0 rejects the migrated database. Existing DSH schedules remain separate.
 
 Disable weekly counts and cancel unwanted schedules before uninstalling. Export or clear records as needed. Stop the Host, run `npx --yes @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile dot-local remove dsh-dot-assistant` and restart. Uninstalling leaves SQLite data, Host schedules and logs intact. Clearing local records cannot erase Host history or backups.

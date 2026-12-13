@@ -1,6 +1,6 @@
 # dot
 
-**在 DeepSeek Harness 的会话里管理本地记忆、待办、提醒和可选周报。** 这是独立社区插件。项目和拟议仓库名为 `dot`，安装包为 `dsh-dot-assistant`。沿用 MIT 许可，公开发布由权利人确认。
+**在 DeepSeek Harness 的会话里管理本地记忆、待办、提醒和可选周报。** 这是独立社区插件。插件包名为 `dsh-dot-assistant`，采用 MIT 许可。
 
 [English](README.en.md) · [发布与验收清单](RELEASE.md) · [变更](CHANGELOG.md)
 
@@ -12,24 +12,15 @@ Web 入口依赖会话页扩展槽、语言服务和 Host 的 Typert Remote 服�
 
 ## 安装 1.0.1
 
-下载 1.0.1 候选版 tgz 与同版 SHA-256 清单到同一目录。下列命令适用于 Linux Bash。安装可能访问 npm 注册表下载 DSH 和依赖。请保留 tgz 原路径，profile 会引用这个本地文件。
+在 DSH 发现页配置 [DSH Bazaar 索引](https://dshbazaar.io/api/index.json)，收录后可搜索 `dot` 安装。也可直接从 Git 安装，不需要发布 npm 包。下面使用一个全新的 `dot-local` profile；已使用该名称时请换名，已有 Web profile 可跳过第一条。
 
 ```bash
-cd /放置下载文件的目录
-grep '  dsh-dot-assistant-1.0.1.tgz$' dot-1.0.1-SHA256.txt | sha256sum -c -
-```
-
-看到 `OK` 再继续。使用全新的 `dot-local` 配置。若已使用同名 profile，请另取一个空闲的名字。
-
-```bash
-npx --yes @deepseek-ai/dsh@0.2.2-rc.5 --profile dot-local --from-default-profile web --dump-config > /dev/null
-npx --yes @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile dot-local add "$PWD/dsh-dot-assistant-1.0.1.tgz"
+npx --yes @deepseek-ai/dsh@0.2.2-rc.5 --profile dot-local --from-default-profile web --dump-config >/dev/null
+npx --yes @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile dot-local add "git+https://github.com/KO-Good-code/dot.git#v1.0.1"
 npx --yes @deepseek-ai/dsh@0.2.2-rc.5 --profile dot-local --host 127.0.0.1
 ```
 
-已有 Web profile 可跳过第一行，先停掉该 Host，再把后两行的 `dot-local` 换成原名。不要把其他 profile 的配置文件覆盖过去。首次使用可按以下步骤操作。
-
-### 第一次打开
+## 第一次打开
 
 1. 若只用面板，点 DSH 的「继续」，在「开始使用」中选「添加 API Key」→「稍后配置」。无需输入任何密钥。已有模型配置的用户按原方式使用。
 2. 在空白页点 **dot 使用指南**，或直接选择本地工作区，点工作区旁的 **打开 dot**。无需先发消息。已有对话点会话顶部的 **dot**。
@@ -76,7 +67,7 @@ npx --yes @deepseek-ai/dsh@0.2.2-rc.5 --profile dot-local --host 127.0.0.1
 ## 从 0.1.0 或 1.0.0 升级和回滚
 
 1. 关闭使用该目录的所有 DSH Host。备份当前 profile、原始安装包和 `~/.dsh-dot` 到权限受限的位置，确认备份可读。即使使用新 profile，只要选择同一工作区也可能迁移原库。
-2. 保留原 profile 名，用上方第二行 `plugin … add` 指向 **1.0.1** 的绝对路径，随后重启并刷新 Web。不要先清空记录。1.0.0 已使用 schema 2，无需变更表结构。从 0.1.0 升级时，首次访问工作区本地库会在事务中检查旧表，从 schema 1 升到 2，新增可选周报表。保留 ID、内容、时间和状态。版本过新时拒绝访问。
+2. 保留原 profile 名，用上方第二行 `plugin … add` 安装 **1.0.1** 的固定 Git 标签，随后重启并刷新 Web。不要先清空记录。1.0.0 已使用 schema 2，无需变更表结构。从 0.1.0 升级时，首次访问工作区本地库会在事务中检查旧表，从 schema 1 升到 2，新增可选周报表。保留 ID、内容、时间和状态。版本过新时拒绝访问。
 3. 用旧工作区和原会话核对记录、待办及原生提醒。匹配预览格式的原生一次性计划继续可见，不会自动复制或重新排期。其他插件的目录不会被导入。
 4. 若需降级，先停用新周报、处理新提醒并导出需要保留的新增记录。停掉所有共享该目录的 Host，另存升级后的库，恢复升级前的原库和原 profile。0.1.0 不会读取 schema 2。恢复快照会回退其后的变更。
 
